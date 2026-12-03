@@ -68,6 +68,26 @@ class ChargingStatusF3800(Enum):
     BOTH = 3
 
 
+class ChargeSource(Enum):
+    """Which input is charging the device (C1000 tag ``bc``)."""
+
+    #: The charge source is unknown.
+    UNKNOWN = -1
+
+    #: Not charging.
+    NONE = 0
+
+    #: Charging from the DC/solar (XT60) input.
+    SOLAR = 1
+
+    #: Charging from the AC input.
+    AC = 2
+
+    #: Charging from both inputs. Inferred from the F3800 analog; not yet
+    #: observed on a C1000.
+    BOTH = 3
+
+
 class LightStatus(Enum):
     """The status of the light on the device."""
 
